@@ -24,69 +24,39 @@
       "problemMatcher": []
     },
     {
+      "label": "Pre-commit: Run ALL steps (same as the git commit hook)",
+      "type": "npm",
+      "script": "pre-commit",
+      "problemMatcher": []
+    },
+    {
       "label": "Pre-commit: Format staged files",
-      "type": "shell",
-      "command": "npx",
-      "args": ["lint-staged"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "type": "npm",
+      "script": "pre-commit:format",
       "problemMatcher": []
     },
     {
       "label": "Pre-commit: Generate and stage configs",
-      "type": "shell",
-      "command": "npx",
-      "args": [
-        "tsx",
-        "scripts/src/index.ts",
-        "generate-configs",
-        "--changed",
-        "--staged",
-        "--stage"
-      ],
-      "options": { "cwd": "${workspaceFolder}" },
+      "type": "npm",
+      "script": "pre-commit:configs",
       "problemMatcher": []
     },
     {
       "label": "Pre-commit: Pack and stage mods",
-      "type": "shell",
-      "command": "npx",
-      "args": ["tsx", "scripts/src/index.ts", "pack", "--changed", "--staged", "--stage"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "type": "npm",
+      "script": "pre-commit:pack",
       "problemMatcher": []
     },
     {
       "label": "Pre-commit: Verify config stability",
-      "type": "shell",
-      "command": "npx",
-      "args": [
-        "tsx",
-        "scripts/src/index.ts",
-        "generate-configs",
-        "--changed",
-        "--staged",
-        "--check"
-      ],
-      "options": { "cwd": "${workspaceFolder}" },
+      "type": "npm",
+      "script": "pre-commit:verify-configs",
       "problemMatcher": []
     },
     {
       "label": "Pre-commit: Check path casing",
-      "type": "shell",
-      "command": "npx",
-      "args": ["tsx", "scripts/src/index.ts", "check-case", "--changed", "--staged"],
-      "options": { "cwd": "${workspaceFolder}" },
-      "problemMatcher": []
-    },
-    {
-      "label": "Pre-commit: Run all staged checks",
-      "dependsOrder": "sequence",
-      "dependsOn": [
-        "Pre-commit: Format staged files",
-        "Pre-commit: Generate and stage configs",
-        "Pre-commit: Pack and stage mods",
-        "Pre-commit: Verify config stability",
-        "Pre-commit: Check path casing"
-      ],
+      "type": "npm",
+      "script": "pre-commit:check-case",
       "problemMatcher": []
     },
     {

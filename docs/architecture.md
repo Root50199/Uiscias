@@ -451,17 +451,23 @@ drift check or any release.
 | `typecheck`               | `tsc --noEmit` over the tooling                          |
 | `format` / `format:check` | Prettier write / check (repo-wide; `.prettierignore`)    |
 | `lint:md`                 | markdownlint on scoped README + docs paths (see above)   |
+| `pre-commit`              | the Git hook's staged steps, in order (`pre-commit:*`)   |
 
 ### VS Code tasks and WIP publishing
 
 Use **Terminal > Run Task** (or **Tasks: Run Task** in the Command Palette).
 The checked-in [tasks configuration](../.vscode/tasks.json) uses category labels:
-**New mod**, **Pre-commit**, **Validate**, and **Commit**. The aggregate
-**Pre-commit: Run all staged checks** task runs the hook's five steps in order;
-individual steps are also available. These tasks can format, regenerate, pack
-and stage files, just like the hook. Existing npm script names remain unchanged.
-VS Code's built-in task picker uses labels, not custom nested folders; the NPM
-Scripts view still displays the original flat package scripts.
+**New mod**, **Pre-commit**, **Validate**, and **Commit**. Every task except
+**Commit** is an npm task that names a script in `package.json`, so the tasks
+never repeat a command line that could drift. The **Pre-commit** tasks call the
+same `pre-commit` / `pre-commit:*` scripts the Git hook runs: **Pre-commit: Run
+ALL steps (same as the git commit hook)** runs `npm run pre-commit`, exactly what
+the hook runs on `git commit` (its five steps in order), and each step is also
+available on its own. CI doesn't run these tasks; it runs its own checks (see
+`.github/workflows/ci.yml`). These tasks
+can format, regenerate, pack and stage files, just like the hook. VS Code's
+built-in task picker uses labels, not custom nested folders; the NPM Scripts
+view still displays the flat package scripts.
 
 **Commit: Publish WIP (stage ALL, commit, PR, wait for CI, merge)** runs:
 
@@ -553,25 +559,37 @@ mods (typically one), the per-commit cost stays small; the slow path only
 appears on bulk changes, which can instead use the explicit `npm run`
 all-mods commands.
 
-- **`pre-commit`**: for staged/changed mods, in order —
-  1. run prettier + markdownlint on the staged files (via `lint-staged`; see
-     [Markdown linting](#markdown-linting-readme--docs)),
-  2. validate `config.yaml` against the schema (fail the commit on errors),
-  3. `generate-configs` (refresh `config.json` + `sourceHash`),
-  4. `pack` the changed mods (repack only when `sourceHash` differs from
-     `build.lock.json`), writing the new `.it` + `build.lock.json`,
-  5. `git add` the regenerated `config.json`, `.it`, and `build.lock.json` so
-     they land in the same commit,
-  6. re-run `generate-configs --check` as a closing guard.
-     Each maintainer is on Windows with `mabi-patcher.exe` available locally (see the
-     environment rules), so packing in the hook is viable.
+- **`pre-commit`**: `.husky/pre-commit` runs `npm run pre-commit`. That npm
+  script chains the `pre-commit:*` scripts in `package.json`, which is the one
+  place the steps and their order are defined. The VS Code tasks call the same
+  scripts (see [VS Code tasks](#vs-code-tasks-and-wip-publishing)). For
+  staged/changed mods, in order:
+  1. `pre-commit:format`: run prettier + markdownlint on the staged files (via
+     `lint-staged`; see [Markdown linting](#markdown-linting-readme--docs)),
+  2. `pre-commit:configs`: validate `config.yaml` against the schema (fail the
+     commit on errors), run `generate-configs` (refresh `config.json` +
+     `sourceHash`), and `git add` the regenerated `config.json`,
+  3. `pre-commit:pack`: `pack` the changed mods (repack only when `sourceHash`
+     differs from `build.lock.json`), writing and `git add`-ing the new `.it` +
+     `build.lock.json` so they land in the same commit,
+  4. `pre-commit:verify-configs`: re-run `generate-configs --check` as a guard.
+     It passes trivially in this order; it exists so a future reordering, or a
+     new step that rewrites files, fails locally instead of in CI,
+  5. `pre-commit:check-case`: fail if a working-tree file's case differs from
+     git's tracked name. On this case-insensitive filesystem that silently
+     drifts `config.json`, and it would otherwise only fail on case-sensitive
+     CI.
+
+  Each maintainer is on Windows with `mabi-patcher.exe` available locally (see
+  the environment rules), so packing in the hook is viable.
+
 - **The formatters must run first.** `generate-configs` captures `README.md` into
   `config.json.readme`, so if prettier reformats the README afterwards the
   committed file and its embedded copy disagree forever and CI's `npm run check`
   fails. This bit us once: a lone trailing space mid-README (which `.trim()` does
   not catch) shipped inside `config.json` while the README itself was cleaned.
   `readReadme` now also normalizes the text with prettier before embedding it, so
-  the invariant holds even for a `--no-verify` commit; step 6 catches any future
+  the invariant holds even for a `--no-verify` commit; step 4 catches any future
   reordering locally instead of in CI.
 - The same operations are also available as explicit, all-mods npm commands
   (`npm run generate-configs`, `npm run pack`) for bulk rebuilds or recovery.
@@ -614,7 +632,8 @@ it is not used.
 ### Changing the trigger later (and the CI drift check)
 
 The packing **logic** (`npm run pack`) is decoupled from its **trigger** (the
-one-line call in `.husky/pre-commit`), so where it runs is cheap to change. If
+one-line `pre-commit:pack` script in `package.json`, which the hook runs), so
+where it runs is cheap to change. If
 per-commit packing ever proves too slow, the fallback is to remove packing from
 `pre-commit` and have maintainers run `npm run pack` manually — backed by a
 **CI drift check** so "manual" never means "forgotten":
