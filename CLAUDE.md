@@ -60,6 +60,14 @@ heredocs, Python), so every change shows in the turn diff. When a script is the
 only practical option, such as a bulk mechanical change across many files, show
 `git diff` afterward.
 
+## Pull Requests
+
+Give a pull request a short, human-readable title that describes the change,
+such as `Move .cursor rules into CLAUDE.md`. Don't use a Conventional Commit
+title (`feat: ...`, `fix(scope): ...`): CI rejects it, because with merge commits
+GitHub copies the PR title into the merge commit, duplicating a branch commit in
+the history and changelog. Commit messages still follow Conventional Commits.
+
 ## Coding Conventions
 
 ### Prefer arrow functions
