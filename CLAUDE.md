@@ -65,12 +65,20 @@ lexical.
 
 ```typescript
 // ❌ BAD
-function buildManifest(opts: BuildOptions) { /* ... */ }
-function onEntry(file: string) { /* ... */ }
+function buildManifest(opts: BuildOptions) {
+  /* ... */
+}
+function onEntry(file: string) {
+  /* ... */
+}
 
 // ✅ GOOD
-const buildManifest = (opts: BuildOptions) => { /* ... */ };
-const onEntry = (file: string) => { /* ... */ };
+const buildManifest = (opts: BuildOptions) => {
+  /* ... */
+};
+const onEntry = (file: string) => {
+  /* ... */
+};
 ```
 
 Exceptions: type-level `function` overloads and cases that genuinely need
@@ -81,12 +89,12 @@ hoisting or a named `this` binding.
 Name every boolean **variable**, **property**, and **parameter** with an
 `is`, `has`, `should`, or `will` prefix so the name reads as a yes/no question.
 
-| Prefix | Use for | Examples |
-| ---- | ----- | --- |
-| `is` | Current state or condition | `isReleased`, `isVariant`, `isStale` |
-| `has` | Possession or presence of something | `hasVariants`, `hasData`, `hasChanged` |
-| `should` | Recommended or conditional behavior | `shouldRepack`, `shouldSkip` |
-| `will` | Expected future outcome | `willBumpVersion`, `willCarryForward` |
+| Prefix   | Use for                             | Examples                               |
+| -------- | ----------------------------------- | -------------------------------------- |
+| `is`     | Current state or condition          | `isReleased`, `isVariant`, `isStale`   |
+| `has`    | Possession or presence of something | `hasVariants`, `hasData`, `hasChanged` |
+| `should` | Recommended or conditional behavior | `shouldRepack`, `shouldSkip`           |
+| `will`   | Expected future outcome             | `willBumpVersion`, `willCarryForward`  |
 
 ```typescript
 // ❌ BAD
@@ -127,7 +135,9 @@ const data = value as unknown as Manifest;
 
 // ✅ GOOD — validate / narrow with zod, or type the source
 const config = modConfigSchema.parse(JSON.parse(raw)); // returns ModConfig, throws on mismatch
-if (typeof value === 'object' && value !== null && 'id' in value) { /* narrowed */ }
+if (typeof value === 'object' && value !== null && 'id' in value) {
+  /* narrowed */
+}
 
 // ✅ GOOD — `as const` is allowed
 const MODES = ['install', 'remove'] as const;
@@ -163,12 +173,12 @@ at some distant call site.
 // ❌ BAD — return type inferred
 const loadConfig = async () => {
   /* ... */
-}
+};
 
 // ✅ GOOD — explicit
 const loadConfig = async (): Promise<ModConfig> => {
   /* ... */
-}
+};
 ```
 
 Exception: trivial inline callbacks where the type is obvious (e.g.

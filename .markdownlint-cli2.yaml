@@ -4,3 +4,4 @@ globs:
   - mods/**/README.md
   - docs/**/*.md
   - README.md
+  - CLAUDE.md

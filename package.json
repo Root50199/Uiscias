@@ -60,6 +60,10 @@
     "README.md": [
       "prettier --write",
       "markdownlint-cli2 --fix"
+    ],
+    "CLAUDE.md": [
+      "prettier --write",
+      "markdownlint-cli2 --fix"
     ]
   }
 }
