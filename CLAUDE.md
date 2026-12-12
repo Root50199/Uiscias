@@ -1,5 +1,7 @@
 # Uiscias
 
+Project rules for working in this repo.
+
 ## Environment
 
 - **OS:** Windows. The integrated shell is **bash** (Git Bash), so prefer
@@ -12,12 +14,12 @@
 
 ### Repos in this workspace
 
+- `Findias` — the Electron + TypeScript + React **mod manager**. Built/distributed
+  via GitHub Releases on `tekashi-side/Findias`; self-updates via
+  electron-updater, and consumes Uiscias releases as its mod source.
 - `Uiscias` — the **mods** source (`.it` files) plus the maintainer scripts that
   pack, validate, and publish them. Published as GitHub releases on
   `Root50199/Uiscias`. The source of truth for available mods.
-- `Findias` — the Electron + TypeScript + React (MUI, Vite via electron-vite,
-  Vitest) **mod manager**. Built/distributed via GitHub Releases on
-  `tekashi-side/Findias`; consumes Uiscias releases as its mod source.
 
 ### Conventions
 
@@ -39,14 +41,17 @@ The agent's tool shell sometimes starts with a **lowercase** drive cwd
 `TypeError: Cannot read properties of undefined (reading 'config')`.
 
 Agent fix: prefix commands so the cwd canonicalizes to uppercase via the Git Bash
-`/c/` mount:
+`/c/` mount (`~` also works, since it expands to `/c/Users/<you>`):
 
 ```bash
 cd /c/code/Uiscias && npm test
+
+# In an Orca worktree:
+cd ~/orca/workspaces/Uiscias/<worktree> && npm test
 ```
 
-`process.cwd()` should print `C:\code\Uiscias` (uppercase `C`). Typecheck/build
-are unaffected.
+`process.cwd()` should start with an uppercase `C:` (e.g. `C:\code\Uiscias`).
+Typecheck/build are unaffected.
 
 ## Code Edits
 
