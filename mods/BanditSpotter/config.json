@@ -8,7 +8,7 @@
   "isVariant": false,
   "hasVariants": false,
   "usedFiles": ["data/db/CommerceCommon.xml", "data/db/npcclientappearance.xml"],
-  "sourceHash": "sha256-7dd66e97e8b5ffa36ec09bbc6932010bebff591e216cac9dfcfd0ab3ff004ab4",
+  "sourceHash": "sha256-80a12507110de5915bea10377dde3e1a64cddfef0a47db8b3e0b9a3961868655",
   "readme": "# Bandit Spotter\n\n## What it does\n\nMakes the name tag appear on bandits and makes them appear on the map as NPCs.",
   "images": ["BanditSpotter.png"]
 }
