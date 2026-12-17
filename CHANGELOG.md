@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.67.4](https://github.com/Root50199/Uiscias/compare/v1.67.3...v1.67.4) (2026-12-17)
+
+
+### Fixes
+
+* update mod data for the latest game patch ([6c53eeb](https://github.com/Root50199/Uiscias/commit/6c53eeb4fcfb96f095863061b2318f9a4a66b0a5))
+
 ## [1.67.3](https://github.com/Root50199/Uiscias/compare/v1.67.2...v1.67.3) (2026-11-17)
 
 
