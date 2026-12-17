@@ -7,6 +7,6 @@
   "isVariant": false,
   "hasVariants": false,
   "usedFiles": ["data/db/Dissolution.xml", "data/db/Production.xml"],
-  "sourceHash": "sha256-cb874d39dc8f43fbef3f58c0e90a925f1d5271d2ede5a645db884a3e2b5d418b",
+  "sourceHash": "sha256-202a0aa91756c8e73742a78efb0a2558c50f385744d333494ad320cd9b1bb8c6",
   "readme": "# Production Uncap\n\n## What it does\n\nSets the auto production cap on everything to 9999 and removes the phantasmal sight requirement from anything that had it.\n\n### How it's made\n\nSet `ApplySpecialization` to `false`."
 }
