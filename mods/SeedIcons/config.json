@@ -25,7 +25,7 @@
     "data/gfx/image2/inven/item/rubber_seed.dds",
     "data/gfx/image2/inven/item/spider_seed.dds"
   ],
-  "sourceHash": "sha256-47898b77219d6be54ea79d22ef997f69553d2ac47b5cf2af3526c9f4ce03aec0",
+  "sourceHash": "sha256-f7abe21b014e108ec98e98b02b41b411bb72b3620a9fba52fc4d93bc2c5ca1fc",
   "readme": "# Seed Icons\n\n## What it does\n\nChanges the icons for the tail farm seed items to actually indicate which seed they are. Also simplified the item names by removing (taillteann farm)",
   "images": ["SeedIcons.png"]
 }
