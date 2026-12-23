@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.67.5](https://github.com/Root50199/Uiscias/compare/v1.67.4...v1.67.5) (2026-12-23)
+
+
+### Fixes
+
+* correct Seed Icons bag dimensions for item 5500003 ([4525838](https://github.com/Root50199/Uiscias/commit/4525838331ddee067d7e208217e2a4258270ebc3))
+
 ## [1.67.4](https://github.com/Root50199/Uiscias/compare/v1.67.3...v1.67.4) (2026-12-17)
 
 
